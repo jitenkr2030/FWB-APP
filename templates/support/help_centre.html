@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Help centre{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Help centre</h1>
+    <p class="muted">Module 14 — FAQs, support, account recovery, verification, subscription, refund, privacy & data requests, appeals, safety resources.</p>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+      <a class="btn sm" href="{% url 'support:ticket_new' %}">Contact support</a>
+      <a class="btn sm" href="{% url 'support:tickets' %}">My tickets</a>
+      <a class="btn sm" href="{% url 'support:safety_resources' %}">Safety resources</a>
+    </div>
+    {% if articles %}
+    <div class="grid grid-auto">
+      {% for a in articles %}<a class="card tight" href="{% url 'support:article' a.slug %}" style="text-decoration:none;color:var(--text)"><span class="tag">{{ a.category }}</span><h3 style="margin:.4rem 0 0">{{ a.title }}</h3></a>{% endfor %}
+    </div>
+    {% else %}<p class="muted">No articles yet.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

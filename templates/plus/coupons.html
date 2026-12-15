@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Coupons{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Promotional coupons</h1>
+    <p class="muted">Module 11 — apply a coupon code for a discount on your next billing.</p>
+    <form method="post" style="display:flex;gap:.5rem">{% csrf_token %}
+      <input name="code" placeholder="WELCOME10" style="flex:1;text-transform:uppercase">
+      <button class="btn primary" name="apply" type="submit">Apply</button>
+    </form>
+    <h3 style="margin-top:1.5rem">Available coupons</h3>
+    {% if coupons %}
+    <div class="table-wrap"><table class="data"><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Valid</th></tr>
+      {% for c in coupons %}<tr><td><strong>{{ c.code }}</strong></td><td>{{ c.discount_percent }}%</td><td>{{ c.uses }}/{{ c.max_uses }}</td><td>{{ c.valid_from }} → {{ c.valid_to }}</td></tr>{% endfor %}
+    </table></div>
+    {% else %}<p class="muted">No active coupons.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

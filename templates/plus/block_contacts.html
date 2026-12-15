@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Block phone contacts{% endblock %}
+{% block content %}
+<div style="max-width:680px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Block phone contacts</h1>
+    <p class="muted">Module 09 — add phone numbers of people you already know so they never appear in your discovery.</p>
+    <form method="post" style="display:flex;gap:.5rem">{% csrf_token %}
+      <input name="phone" placeholder="+91…" style="flex:1">
+      <button class="btn primary" name="add" type="submit">Block</button>
+    </form>
+    <h3 style="margin-top:1.5rem">Blocked contacts</h3>
+    {% if contacts %}
+    <div class="table-wrap"><table class="data"><tr><th>Phone</th><th>Since</th><th></th></tr>
+      {% for c in contacts %}<tr><td>{{ c.phone }}</td><td>{{ c.created_at|date:"Y-m-d" }}</td>
+        <td><form method="post">{% csrf_token %}<input type="hidden" name="remove" value="{{ c.pk }}"><button class="btn sm">Remove</button></form></td></tr>{% endfor %}
+    </table></div>
+    {% else %}<p class="muted">No blocked contacts.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

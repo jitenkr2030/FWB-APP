@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Verification queue{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Pending verifications</h1>
+    {% if records %}
+    {% for r in records %}
+      <div class="card tight" style="margin-bottom:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+        <div><strong>{{ r.get_verification_type_display }}</strong> — {{ r.user.email|default:r.user.phone }}
+          {% if r.reference_image %}<div><img src="{{ r.reference_image.url }}" style="max-width:120px;border-radius:6px;margin-top:.3rem"></div>{% endif %}
+          <div class="muted" style="font-size:.75rem">{{ r.submitted_at|date:"Y-m-d H:i" }}</div></div>
+        <form method="post">{% csrf_token %}
+          <input type="hidden" name="rec_id" value="{{ r.pk }}">
+          <input name="notes" placeholder="Notes" style="margin-bottom:.3rem">
+          <button class="btn sm primary" name="decision" value="approve">Approve</button>
+          <button class="btn sm danger" name="decision" value="reject">Reject</button>
+        </form>
+      </div>
+    {% endfor %}
+    {% else %}<p class="muted">No pending verifications.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

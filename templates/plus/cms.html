@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}CMS{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>CMS — banners & announcements</h1>
+    <p class="muted">Module 15 — manage in-app banners, help snippets and announcements.</p>
+    <form method="post" class="card tight" style="margin-bottom:1rem">{% csrf_token %}
+      <div class="grid grid-2">
+        <div class="field"><label>Kind</label><select name="kind"><option value="banner">Banner</option><option value="announcement">Announcement</option><option value="help">Help snippet</option></select></div>
+        <div class="field"><label>Country (blank=all)</label><input name="country" maxlength="2"></div>
+      </div>
+      <div class="field"><label>Title</label><input name="title"></div>
+      <div class="field"><label>Body</label><textarea name="body" rows="3"></textarea></div>
+      <button class="btn primary" type="submit">Publish</button>
+    </form>
+    <div class="table-wrap"><table class="data"><tr><th>Kind</th><th>Title</th><th>Country</th><th>Created</th></tr>
+      {% for i in items %}<tr><td><span class="tag">{{ i.get_kind_display }}</span></td><td>{{ i.title }}</td><td>{{ i.country|default:"ALL" }}</td><td>{{ i.created_at|date:"Y-m-d" }}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

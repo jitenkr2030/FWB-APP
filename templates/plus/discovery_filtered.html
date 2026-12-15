@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Discovery — filtered{% endblock %}
+{% block content %}
+<div style="max-width:1000px;margin:1.5rem auto">
+  <div class="section-title"><h1>Discover — filters</h1><span class="tag gold">Remaining: {{ remaining }}</span></div>
+  <p class="muted">Module 06 — verified-only, age, gender, city filters; grid/list toggle; sort by compatibility, new, recently-active or nearby.</p>
+  <form method="get" class="card tight" style="margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:end">
+    <div class="field" style="margin:0"><label>Verified only</label><select name="verified"><option value="">Any</option><option value="1" {% if filters.verified == '1' %}selected{% endif %}>Verified+</option></select></div>
+    <div class="field" style="margin:0"><label>Age min</label><input name="age_min" value="{{ filters.age_min|default:'' }}" style="width:80px"></div>
+    <div class="field" style="margin:0"><label>Age max</label><input name="age_max" value="{{ filters.age_max|default:'' }}" style="width:80px"></div>
+    <div class="field" style="margin:0"><label>Gender</label><input name="gender" value="{{ filters.gender|default:'' }}" placeholder="woman"></div>
+    <div class="field" style="margin:0"><label>City</label><input name="city" value="{{ filters.city|default:'' }}"></div>
+    <div class="field" style="margin:0"><label>Sort</label><select name="sort">
+      <option value="compat" {% if sort == 'compat' %}selected{% endif %}>Compatibility</option>
+      <option value="new" {% if sort == 'new' %}selected{% endif %}>New members</option>
+      <option value="active" {% if sort == 'active' %}selected{% endif %}>Recently active</option>
+      <option value="nearby" {% if sort == 'nearby' %}selected{% endif %}>Nearby</option>
+    </select></div>
+    <div class="field" style="margin:0"><label>View</label><select name="view">
+      <option value="grid" {% if view_mode == 'grid' %}selected{% endif %}>Grid</option>
+      <option value="list" {% if view_mode == 'list' %}selected{% endif %}>List</option>
+    </select></div>
+    <button class="btn primary" type="submit">Apply</button>
+  </form>
+
+  {% if candidates %}
+  {% if view_mode == 'grid' %}
+  <div class="grid grid-auto">
+    {% for c in candidates %}
+    <div class="card profile-card">
+      <div><strong>{{ c.profile.display_name }}</strong> · {{ c.display_age }}y · {{ c.profile.city }}</div>
+      <div class="muted" style="font-size:.8rem">{{ c.profile.interests|slice:":50" }}</div>
+      <div style="display:flex;gap:.3rem">
+        <form method="post">{% csrf_token %}<button class="btn sm primary" formaction="{% url 'discovery:like' c.pk %}">Like</button></form>
+        <form method="post">{% csrf_token %}<button class="btn sm danger" formaction="{% url 'discovery:pass' c.pk %}">Pass</button></form>
+        <a class="btn sm" href="{% url 'accounts:public_profile' c.pk %}">View</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card">{% for c in candidates %}
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)">
+      <div><strong>{{ c.profile.display_name }}</strong> · {{ c.display_age }}y · {{ c.profile.city }} · <span class="tag green">{{ c.verification_level|title }}</span></div>
+      <div style="display:flex;gap:.3rem">
+        <form method="post">{% csrf_token %}<button class="btn sm primary" formaction="{% url 'discovery:like' c.pk %}">Like</button></form>
+        <form method="post">{% csrf_token %}<button class="btn sm danger" formaction="{% url 'discovery:pass' c.pk %}">Pass</button></form>
+      </div>
+    </div>{% endfor %}
+  </div>
+  {% endif %}
+  {% else %}<div class="card"><p class="muted">No profiles match these filters.</p></div>{% endif %}
+</div>
+{% endblock %}

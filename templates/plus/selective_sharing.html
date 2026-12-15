@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Selective photo sharing{% endblock %}
+{% block content %}
+<div style="max-width:760px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Selective photo sharing</h1>
+    <p class="muted">Module 04/09 — grant a matched member access to a specific private photo. You can revoke at any time.</p>
+    {% if private_photos %}
+    <h3>Grant access</h3>
+    {% for photo in private_photos %}
+      <div class="card tight" style="margin-bottom:.5rem;display:flex;gap:.6rem;align-items:center">
+        <img src="{{ photo.image.url }}" style="width:60px;height:60px;object-fit:cover;border-radius:6px">
+        <form method="post" style="flex:1;display:flex;gap:.4rem;align-items:center">{% csrf_token %}
+          <input type="hidden" name="photo" value="{{ photo.pk }}">
+          <select name="user" style="flex:1">
+            {% for m in matched %}<option value="{{ m.pk }}">{{ m.profile.display_name }}</option>{% endfor %}
+          </select>
+          <button class="btn sm primary" name="grant" type="submit">Grant</button>
+        </form>
+      </div>
+    {% endfor %}
+    {% else %}<p class="muted">No private photos. <a href="{% url 'plus:private_album' %}">Add one →</a></p>{% endif %}
+
+    <h3 style="margin-top:1rem">Active grants</h3>
+    {% for g in grants %}
+      <div class="card tight" style="margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:center">
+        <div>Photo#{{ g.photo_id }} → {{ g.granted_to.profile.display_name }}</div>
+        <form method="post">{% csrf_token %}<input type="hidden" name="grant" value="{{ g.pk }}"><button class="btn sm danger" name="revoke">Revoke</button></form>
+      </div>
+    {% empty %}<p class="muted">No active grants.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

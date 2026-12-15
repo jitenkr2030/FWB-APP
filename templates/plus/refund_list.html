@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Refund requests{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <div class="section-title"><h1>My refund requests</h1><a class="btn sm" href="{% url 'plus:refund_request' %}">New request</a></div>
+    {% if refunds %}
+    <div class="table-wrap"><table class="data"><tr><th>Reason</th><th>Status</th><th>Requested</th></tr>
+      {% for r in refunds %}<tr><td>{{ r.reason|slice:":40" }}</td><td><span class="tag">{{ r.get_status_display }}</span></td><td>{{ r.requested_at|date:"Y-m-d" }}</td></tr>{% endfor %}
+    </table></div>
+    {% else %}<p class="muted">No refund requests.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Identity verification{% endblock %}
+{% block content %}
+<div style="max-width:520px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Identity document verification</h1>
+    <p class="muted">Module 10 — optional additional assurance. Upload a government ID for human review. Sensitive documents are never publicly accessible.</p>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="field"><label>Document image</label><input type="file" name="document" accept="image/*"></div>
+      <button class="btn primary" type="submit">Submit for review</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

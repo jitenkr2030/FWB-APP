@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Edit profile · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Edit your profile</h1>
+  <p>Display name, identity, interests and about me. Gender, orientation and interests are compatibility attributes — never separate relationship categories.</p>
+</div>
+
+<div style="max-width:760px;margin:0 auto">
+<div class="card">
+  {% if not user.has_unrestricted_access %}
+  <div class="alert warn" style="margin-bottom:1.2rem">Complete your profile, then verify to unlock discovery.</div>
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    <div class="form-grid">
+      <div class="field full">
+        <label for="{{ form.display_name.id_for_label }}">{{ form.display_name.label }}</label>
+        {{ form.display_name }}
+      </div>
+      <div class="field">
+        <label for="{{ form.gender_identity.id_for_label }}">{{ form.gender_identity.label }}</label>
+        {{ form.gender_identity }}
+      </div>
+      <div class="field">
+        <label for="{{ form.pronouns.id_for_label }}">{{ form.pronouns.label }}</label>
+        {{ form.pronouns }}
+      </div>
+      <div class="field">
+        <label for="{{ form.sexual_orientation.id_for_label }}">{{ form.sexual_orientation.label }}</label>
+        {{ form.sexual_orientation }}
+      </div>
+      <div class="field">
+        <label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>
+        {{ form.city }}
+      </div>
+      <div class="field">
+        <label for="{{ form.country.id_for_label }}">{{ form.country.label }}</label>
+        {{ form.country }}
+      </div>
+      <div class="field">
+        <label for="{{ form.languages.id_for_label }}">{{ form.languages.label }}</label>
+        {{ form.languages }}
+        <div class="help-text">Comma separated, e.g. English, Hindi</div>
+      </div>
+      <div class="field">
+        <label for="{{ form.occupation.id_for_label }}">{{ form.occupation.label }}</label>
+        {{ form.occupation }}
+      </div>
+      <div class="field">
+        <label for="{{ form.education.id_for_label }}">{{ form.education.label }}</label>
+        {{ form.education }}
+      </div>
+      <div class="field">
+        <label for="{{ form.interests.id_for_label }}">{{ form.interests.label }}</label>
+        {{ form.interests }}
+        <div class="help-text">Comma separated</div>
+      </div>
+      <div class="field">
+        <label for="{{ form.lifestyle.id_for_label }}">{{ form.lifestyle.label }}</label>
+        {{ form.lifestyle }}
+      </div>
+    </div>
+    <div class="field">
+      <label for="{{ form.about_me.id_for_label }}">{{ form.about_me.label }}</label>
+      {{ form.about_me }}
+    </div>
+    <div class="row tight">
+      <button class="btn primary lg" type="submit">Save profile</button>
+      <a class="btn ghost" href="{% url 'accounts:my_profile' %}">View profile</a>
+      <a class="btn ghost" href="{% url 'accounts:my_photos' %}">Manage photos</a>
+    </div>
+  </form>
+</div>
+</div>
+{% endblock %}

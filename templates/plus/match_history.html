@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Match history{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Match history</h1>
+    <p class="muted">Module 07 — active and past (unmatched) connections.</p>
+    <div class="table-wrap"><table class="data"><tr><th>Member</th><th>Matched</th><th>Status</th></tr>
+      {% for m, other in matches %}<tr>
+        <td>{{ other.profile.display_name }}</td>
+        <td>{{ m.created_at|date:"Y-m-d" }}</td>
+        <td>{% if m.is_active %}<span class="tag green">Active</span>{% else %}<span class="tag">Unmatched</span>{% endif %}</td>
+      </tr>{% empty %}<tr><td colspan="3" class="muted">No match history.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

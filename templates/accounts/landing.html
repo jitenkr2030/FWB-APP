@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}INTIMLY — Friends with Benefits. Chemistry, consent & discretion.{% endblock %}
+
+{% block topbar %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{% url 'accounts:landing' %}"><span class="brand-mark">✦</span> INTIMLY</a>
+    <div class="row tight" style="margin-left:auto">
+      <a class="btn ghost sm" href="{% url 'accounts:login' %}">Sign in</a>
+      <a class="btn primary sm" href="{% url 'accounts:register' %}">Create profile</a>
+    </div>
+  </div>
+</header>
+{% endblock %}
+
+{% block main_class %}{% endblock %}
+
+{% block content %}
+<section class="hero" style="position:relative">
+  <div class="hero-glow"></div>
+  <span class="tag" style="margin-bottom:1.2rem">One relationship category · Friends with Benefits</span>
+  <h1>Chemistry, with<br><span class="grad-text">consent built in.</span></h1>
+  <p class="lead">{{ PLATFORM_TAGLINE }} A premium, private space for adults seeking an honest FWB connection — verified people, real compatibility, and discretion by default.</p>
+  <div class="cta-row">
+    <a class="btn primary lg" href="{% url 'accounts:register' %}">Create your profile</a>
+    <a class="btn ghost lg" href="{% url 'accounts:login' %}">I already have an account</a>
+  </div>
+  <div class="trust-strip">
+    <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Verified adults only</span>
+    <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Private by design</span>
+    <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Consent-first</span>
+  </div>
+  <div class="hero-stats">
+    <div><div class="num grad-text">1</div><div class="lbl">Relationship category</div></div>
+    <div><div class="num grad-text">5</div><div class="lbl">Compatibility signals</div></div>
+    <div><div class="num grad-text">4</div><div class="lbl">Premium tiers</div></div>
+    <div><div class="num grad-text">{{ MIN_AGE }}+</div><div class="lbl">Verified adults only</div></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="card glow" style="text-align:center;padding:2rem 1.5rem">
+    <span class="tag gold">The INTIMLY rule</span>
+    <h2 class="serif" style="margin:.8rem 0 .4rem">Exactly one category: Friends with Benefits</h2>
+    <p class="muted" style="max-width:640px;margin:0 auto">We do one thing well. There are no other relationship categories on INTIMLY — no casual dating, no marriage, no "something serious" ambiguity. Preferences (frequency, exclusivity, discretion) refine compatibility within FWB; they are never separate categories.</p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title"><div><h2>Why INTIMLY</h2><p class="muted" style="margin:0">Built for adults who value honesty, safety and discretion.</p></div></div>
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Verified adults only</h3><p>Mobile OTP, email, selfie and liveness checks. Age assurance is mandatory — no minors, ever.</p>
+    </div>
+    <div class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+      <h3>One honest category</h3><p>A single FWB category means no mixed signals. You always know what everyone is here for.</p>
+    </div>
+    <div class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 9.3l-4.7 3.6L17 19l-5-3.6L7 19l1.7-6.1L4 9.3l6.1-.5z"/></svg></div>
+      <h3>Smart compatibility</h3><p>S = 0.35·I + 0.25·P + 0.20·H + 0.10·L + 0.10·A. A recommendation signal — never a prediction of attraction or consent.</p>
+    </div>
+    <div class="feature gold">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <h3>Private by design</h3><p>Incognito discovery, approximate location, hidden status, selective photo sharing. Exact GPS is never exposed.</p>
+    </div>
+    <div class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Safety-first</h3><p>Risk classification, human review, appeals, safety check-ins and trusted contacts. Reporting in two taps.</p>
+    </div>
+    <div class="feature">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.7L3 21l1.3-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+      <h3>Match-gated chat</h3><p>Messaging opens only after a mutual match. Voice &amp; video calls start only with explicit, ongoing consent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="section-title"><div><h2>How it works</h2><p class="muted" style="margin:0">Three steps to a real connection.</p></div></div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="avatar rose-ring" style="margin-bottom:1rem">1</div>
+      <h3>Verify</h3><p class="muted">Age assurance and contact verification get you in. Add a selfie + liveness check to unlock discovery.</p>
+    </div>
+    <div class="card">
+      <div class="avatar rose-ring" style="margin-bottom:1rem">2</div>
+      <h3>Discover</h3><p class="muted">Swipe through compatible, verified adults ranked by your shared FWB preferences — never by raw GPS.</p>
+    </div>
+    <div class="card">
+      <div class="avatar rose-ring" style="margin-bottom:1rem">3</div>
+      <h3>Match &amp; connect</h3><p class="muted">Mutual interest opens a private chat. Calls, photos and media are shared only with explicit permission.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="card" style="text-align:center;padding:2.5rem 1.5rem;background:linear-gradient(150deg,rgba(232,90,122,.12),rgba(200,155,74,.06))">
+    <h2 class="serif">Ready when you are.</h2>
+    <p class="muted" style="max-width:520px;margin:0 auto 1.4rem">Create your profile in minutes. Verification keeps the community real; your discretion stays yours.</p>
+    <a class="btn primary lg" href="{% url 'accounts:register' %}">Get started — it's free</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block footer %}
+<footer class="site-footer" style="margin-top:3rem">
+  <div class="footer-inner">
+    <div class="top">
+      <div><span class="serif" style="font-weight:800">INTIMLY</span> · {{ RELATIONSHIP_CATEGORY }}</div>
+      <div class="footer-links">
+        <a href="{% url 'accounts:login' %}">Sign in</a>
+        <a href="{% url 'accounts:register' %}">Create profile</a>
+        <a href="{% url 'support:help_centre' %}">Help centre</a>
+        <a href="{% url 'support:safety_resources' %}">Safety resources</a>
+      </div>
+    </div>
+    <div class="footer-note">Strictly for adults {{ MIN_AGE }}+. Consent is always freely given, specific and ongoing. India market.</div>
+  </div>
+</footer>
+{% endblock %}

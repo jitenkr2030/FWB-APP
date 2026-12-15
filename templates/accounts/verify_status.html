@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Verification · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Verification</h1>
+  <p>Unverified members don't get unrestricted discovery or messaging. Complete verification to unlock INTIMLY.</p>
+</div>
+
+<div style="max-width:760px;margin:0 auto">
+<div class="stat-grid" style="margin-bottom:1.2rem">
+  <div class="stat"><div class="num grad-text">{{ user.verification_level|title }}</div><div class="lbl">Verification level</div></div>
+  <div class="stat"><div class="num">{% if user.is_age_assured %}Yes{% else %}No{% endif %}</div><div class="lbl">Age assured ({{ MIN_AGE }}+)</div></div>
+  <div class="stat"><div class="num">{% if has_unrestricted_access %}Yes{% else %}No{% endif %}</div><div class="lbl">Unrestricted access</div></div>
+</div>
+
+{% if has_unrestricted_access %}
+<div class="alert success">You're verified. <a href="{% url 'discovery:feed' %}">Start discovering compatible adults →</a></div>
+{% else %}
+<div class="alert warn">Submit a selfie to reach selfie-verified status and unlock discovery and messaging.</div>
+{% endif %}
+
+<div class="card" style="margin-top:1.2rem">
+  <h3 style="margin:0 0 .3rem">Selfie verification &amp; liveness</h3>
+  <p class="muted" style="font-size:.85rem;margin:0 0 1rem">Helps establish profile authenticity. Reviewed by our Trust &amp; Safety team — never shared.</p>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="field">
+      <label for="{{ form.reference_image.id_for_label }}">{{ form.reference_image.label }}</label>
+      {{ form.reference_image }}
+      <div class="help-text">A clear, recent selfie matching your profile photos.</div>
+      {% if form.reference_image.errors %}<div class="help-error">{% for e in form.reference_image.errors %}{{ e }}{% endfor %}</div>{% endif %}
+    </div>
+    <button class="btn primary" name="submit_selfie" type="submit">Submit selfie</button>
+  </form>
+</div>
+
+<div class="card" style="margin-top:1.2rem">
+  <h3 style="margin:0 0 .8rem">Verification history</h3>
+  {% if records %}
+  <div class="table-wrap">
+    <table class="data">
+      <tr><th>Type</th><th>Status</th><th>Submitted</th><th>Reviewed</th></tr>
+      {% for r in records %}
+      <tr>
+        <td>{{ r.get_verification_type_display }}</td>
+        <td><span class="tag {% if r.status == 'approved' %}green{% elif r.status == 'rejected' %}danger{% else %}gold{% endif %}">{{ r.get_status_display }}</span></td>
+        <td>{{ r.submitted_at|date:"j M Y, H:i" }}</td>
+        <td>{{ r.reviewed_at|date:"j M Y"|default:"—" }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}<p class="muted">No verification records yet.</p>{% endif %}
+</div>
+
+<div class="row tight" style="margin-top:1.2rem;justify-content:center">
+  <a class="btn ghost sm" href="{% url 'plus:identity_verification' %}">Identity document verification</a>
+  <a class="btn ghost sm" href="{% url 'plus:two_factor_setup' %}">Set up 2FA</a>
+</div>
+</div>
+{% endblock %}

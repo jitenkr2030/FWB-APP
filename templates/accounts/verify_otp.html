@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Verify your contact · INTIMLY{% endblock %}
+{% block main_class %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <aside class="auth-aside">
+    <a class="brand-big" href="{% url 'accounts:landing' %}"><span class="brand-mark">✦</span> INTIMLY</a>
+    <div class="pitch">
+      <h2>Last step<br><span class="grad-text">before you're in.</span></h2>
+      <p>Enter the one-time code we sent to your contact. Verification keeps INTIMLY a real, adult-only community.</p>
+    </div>
+  </aside>
+
+  <div class="auth-main">
+    <div class="auth-card">
+      <a class="brand" href="{% url 'accounts:landing' %}" style="margin-bottom:1.5rem"><span class="brand-mark">✦</span> INTIMLY</a>
+      <span class="tag">Step 2 of 3 · Contact verification</span>
+      <h1 style="font-size:1.6rem;margin-top:1rem">Enter your code</h1>
+      <p class="muted" style="margin-bottom:1.4rem">We sent a one-time code to confirm your contact belongs to you.</p>
+
+      <form method="post">
+        {% csrf_token %}
+        {% if form.otp.errors %}<div class="alert danger">{% for e in form.otp.errors %}{{ e }}{% endfor %}</div>{% endif %}
+        <div class="field">
+          <label for="{{ form.otp.id_for_label }}">{{ form.otp.label }}</label>
+          {{ form.otp }}
+        </div>
+        <button class="btn primary block lg" type="submit">Verify &amp; continue</button>
+      </form>
+      <p class="muted center" style="font-size:.78rem;margin-top:1.4rem">Didn't get it? <a href="{% url 'accounts:verify_otp' %}">Resend code</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

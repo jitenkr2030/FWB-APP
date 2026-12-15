@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}My photos · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My photos</h1>
+  <p>Upload, caption and manage your photos. Private photos use selective sharing — you grant access per matched member. All photos are subject to moderation.</p>
+</div>
+
+<div style="max-width:760px;margin:0 auto">
+<div class="card">
+  <h3 style="margin:0 0 1rem">Upload a photo</h3>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="form-grid">
+      <div class="field">
+        <label for="{{ form.image.id_for_label }}">Photo</label>
+        {{ form.image }}
+      </div>
+      <div class="field">
+        <label for="{{ form.caption.id_for_label }}">Caption (optional)</label>
+        {{ form.caption }}
+      </div>
+    </div>
+    <div class="field">
+      <div class="checkbox-row">
+        {{ form.is_private }}
+        <label for="{{ form.is_private.id_for_label }}" style="margin:0">Private photo — only shown to members I grant access to</label>
+      </div>
+    </div>
+    <button class="btn primary" name="upload" type="submit">Upload photo</button>
+  </form>
+</div>
+
+<div class="card" style="margin-top:1.2rem">
+  <div class="section-title"><h3 style="margin:0">Your photos</h3><span class="muted" style="font-size:.82rem">{{ profile.photos.count }} total</span></div>
+  {% if profile.photos.all %}
+  <div class="photo-grid">
+    {% for photo in profile.photos.all %}
+    <div class="photo-cell" style="aspect-ratio:1">
+      <img src="{{ photo.image.url }}" alt="photo">
+      <div class="overlay">
+        {% if photo.is_private %}<span class="tag danger" style="font-size:.62rem">Private</span>{% else %}<span class="tag green" style="font-size:.62rem">Public</span>{% endif %}
+      </div>
+      <form method="post" style="position:absolute;inset:auto 0 0 0;padding:.4rem;background:rgba(0,0,0,.5)">{% csrf_token %}
+        <input type="hidden" name="delete" value="{{ photo.pk }}">
+        <button class="btn danger sm block" data-confirm="Delete this photo?" style="font-size:.72rem;padding:.3rem">Delete</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state" style="padding:2rem 1rem">
+    <p class="muted" style="margin:0 0 .8rem">No photos yet. A clear, recent photo noticeably improves your matches.</p>
+    <p class="muted-2" style="font-size:.8rem">No nudity, no fake or impersonation images. Photos are reviewed by Trust &amp; Safety.</p>
+  </div>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

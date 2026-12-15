@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Profile prompts · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Profile prompts</h1>
+  <p>Answer icebreaker prompts to help others start a respectful conversation.</p>
+</div>
+
+<div style="max-width:680px;margin:0 auto">
+<div class="card">
+  <h3 style="margin:0 0 1rem">Add an answer</h3>
+  <form method="post">{% csrf_token %}
+    <div class="field">
+      <label for="{{ form.prompt.id_for_label }}">{{ form.prompt.label }}</label>
+      {{ form.prompt }}
+    </div>
+    <div class="field">
+      <label for="{{ form.answer.id_for_label }}">{{ form.answer.label }}</label>
+      {{ form.answer }}
+    </div>
+    <button class="btn primary" type="submit">Save answer</button>
+  </form>
+</div>
+
+<div class="card" style="margin-top:1.2rem">
+  <h3 style="margin:0 0 .7rem">Your answers</h3>
+  {% if profile.prompt_answers.all %}
+  <div class="stack" style="gap:.6rem">
+    {% for a in profile.prompt_answers.all %}
+    <div class="card tight" style="background:var(--surface-2)">
+      <div class="muted" style="font-size:.78rem;margin-bottom:.25rem">{{ a.prompt.text }}</div>
+      <div class="text-2">{{ a.answer }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state" style="padding:1.5rem 1rem">
+    <p class="muted" style="margin:0">No answers yet. A thoughtful answer helps the right person say hello.</p>
+  </div>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

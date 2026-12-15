@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div style="max-width:1000px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Analytics</h1>
+    <p class="muted">Module 15 — usage, revenue & retention signals.</p>
+    <div class="stat-grid" style="margin-bottom:1.25rem">
+      <div class="stat"><div class="num">₹{{ revenue }}</div><div class="lbl">Total revenue</div></div>
+    </div>
+    <h3>New registrations (last 8 days)</h3>
+    <div style="display:flex;align-items:flex-end;gap:.5rem;height:120px;margin-bottom:1.5rem;padding:0 .5rem">
+      {% for d, count in days %}
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%">
+          <div style="width:100%;background:linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:6px 6px 0 0;height:{% widthratio count 5 100 %}%;min-height:2px"></div>
+          <div class="muted" style="font-size:.65rem;margin-top:.3rem">{{ d|slice:"5:" }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <h3>Subscriptions by tier</h3>
+    <div class="stat-grid">
+      {% for tier, count in tiers.items %}<div class="stat"><div class="num">{{ count }}</div><div class="lbl">{{ tier }}</div></div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

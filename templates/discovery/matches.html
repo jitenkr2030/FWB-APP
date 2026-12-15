@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Matches · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="row between">
+    <div><h1>Your matches</h1><p>A match is created only after mutual interest. Either person can unmatch anytime.</p></div>
+    <a class="btn primary" href="{% url 'messaging:conversation_list' %}">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.7L3 21l1.3-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      Open chats
+    </a>
+  </div>
+</div>
+
+{% if matches %}
+<div class="matches-grid">
+  {% for m, other, cs in matches %}
+  <a class="match-card" href="{% url 'messaging:conversation' m.pk %}">
+    {% with photos=other.profile.public_photos %}
+    {% if photos %}
+    <img class="photo" src="{{ photos.first.image.url }}" alt="{{ other.profile.display_name }}">
+    {% else %}
+    <div class="photo" style="aspect-ratio:4/5;background:linear-gradient(135deg,var(--rose),var(--rose-2));display:grid;place-items:center;font-family:var(--font-serif);font-size:3rem;color:#fff">{{ other.profile.display_name|slice:":1"|upper }}</div>
+    {% endif %}
+    {% endwith %}
+    <div class="scrim"></div>
+    <span class="score-chip" style="position:absolute;top:.6rem;right:.6rem;background:rgba(8,8,13,.55)">★ {% widthratio cs.score 1 100 %}%</span>
+    <div class="info">
+      <div class="name">{{ other.profile.display_name }}, {{ other.display_age }}</div>
+      <div class="meta">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {{ other.profile.city }}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="card" style="margin-top:1.5rem">
+  <div class="row between">
+    <div><h3 style="margin:0">Manage a match</h3><p class="muted" style="margin:.2rem 0 0;font-size:.85rem">View details, message, or unmatch from a match's page.</p></div>
+    <span class="tag">{{ matches|length }} active match{{ matches|length|pluralize:"es" }}</span>
+  </div>
+</div>
+{% else %}
+<div class="card empty-state">
+  <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+  <h3>No matches yet</h3>
+  <p>Keep discovering — when someone you like likes you back, a private chat opens automatically.</p>
+  <a class="btn primary" href="{% url 'discovery:feed' %}">Start discovering</a>
+</div>
+{% endif %}
+{% endblock %}

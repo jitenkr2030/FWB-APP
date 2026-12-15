@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Create your profile · INTIMLY{% endblock %}
+{% block main_class %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <aside class="auth-aside">
+    <a class="brand-big" href="{% url 'accounts:landing' %}"><span class="brand-mark">✦</span> INTIMLY</a>
+    <div class="pitch">
+      <h2>One category.<br><span class="grad-text">Total clarity.</span></h2>
+      <p>Friends with Benefits — nothing else. Set up your verified profile and meet adults who are here for exactly the same thing.</p>
+    </div>
+    <div class="trust-list">
+      <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Mandatory {{ MIN_AGE }}+ age gate</div>
+      <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg> OTP contact verification</div>
+      <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Your data stays private</div>
+    </div>
+  </aside>
+
+  <div class="auth-main">
+    <div class="auth-card">
+      <a class="brand" href="{% url 'accounts:landing' %}" style="margin-bottom:1.5rem"><span class="brand-mark">✦</span> INTIMLY</a>
+      <h1 style="font-size:1.6rem">Create your profile</h1>
+      <p class="muted" style="margin-bottom:1.4rem">Step 1 of 3 · contact &amp; age assurance</p>
+
+      <div class="tab-switch">
+        <a href="{% url 'accounts:login' %}">Sign in</a>
+        <a href="{% url 'accounts:register' %}" class="active">Create profile</a>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert danger">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+        <div class="form-grid">
+          <div class="field">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+            {{ form.email }}
+          </div>
+          <div class="field">
+            <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+            {{ form.phone }}
+            <div class="help-text">Provide either email or mobile.</div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+            {{ form.password }}
+          </div>
+          <div class="field">
+            <label for="{{ form.confirm_password.id_for_label }}">{{ form.confirm_password.label }}</label>
+            {{ form.confirm_password }}
+          </div>
+        </div>
+        <div class="field">
+          <label for="{{ form.date_of_birth.id_for_label }}">Date of birth</label>
+          {{ form.date_of_birth }}
+          <div class="help-text">{{ form.date_of_birth.help_text }}</div>
+          {% if form.date_of_birth.errors %}<div class="help-error">{% for e in form.date_of_birth.errors %}{{ e }}{% endfor %}</div>{% endif %}
+        </div>
+        <div class="field">
+          <div class="checkbox-row">
+            {{ form.accept_policies }}
+            <label for="{{ form.accept_policies.id_for_label }}">{{ form.accept_policies.label }}</label>
+          </div>
+          {% if form.accept_policies.errors %}<div class="help-error">{% for e in form.accept_policies.errors %}{{ e }}{% endfor %}</div>{% endif %}
+        </div>
+        <button class="btn primary block lg" type="submit">Continue to verification</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

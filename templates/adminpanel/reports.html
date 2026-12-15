@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Trust & safety review{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Moderation cases</h1>
+    <p class="muted">Actions: warning, content removal, temporary suspension, permanent ban, authority referral when legally required.</p>
+    {% if cases %}
+    {% for c in cases %}
+      <div class="card tight" style="margin-bottom:.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+          <div><span class="tag {{ c.report.risk_level }}">{{ c.report.risk_level }}</span> {{ c.report.get_reason_display }}
+            <div class="muted" style="font-size:.8rem">Reported: {{ c.report.reported_user.email|default:c.report.reported_user.phone }} · {{ c.report.created_at|date:"Y-m-d" }}</div></div>
+        </div>
+        {% if c.evidence %}<div class="muted" style="font-size:.82rem;margin:.4rem 0">{{ c.evidence|slice:":160" }}</div>{% endif %}
+        <form method="post" style="margin-top:.4rem">{% csrf_token %}
+          <input type="hidden" name="case_id" value="{{ c.pk }}">
+          <select name="action">
+            <option value="none">No violation</option><option value="warning">Warning</option>
+            <option value="content_removed">Content removed</option><option value="temp_suspend">Temp suspension</option>
+            <option value="perm_ban">Permanent ban</option><option value="authority_referral">Authority referral</option>
+          </select>
+          <button class="btn sm primary" type="submit">Resolve</button>
+        </form>
+      </div>
+    {% endfor %}
+    {% else %}<p class="muted">No open cases.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

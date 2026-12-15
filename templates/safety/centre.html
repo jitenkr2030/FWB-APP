@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Trust & Safety{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Trust, safety & verification centre</h1>
+    <p class="muted">Module 10 — report, block, and review your safety activity. Moderation: report → automated risk classification → human review → action → notification & appeal.</p>
+    <div class="stat-grid" style="margin-bottom:1.25rem">
+      <div class="stat"><div class="num">{{ reports.count }}</div><div class="lbl">Reports filed</div></div>
+      <div class="stat"><div class="num">{{ blocks.count }}</div><div class="lbl">Members blocked</div></div>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+      <a class="btn" href="{% url 'safety:my_reports' %}">My reports</a>
+      <a class="btn" href="{% url 'support:safety_resources' %}">Safety resources</a>
+    </div>
+
+    <h3>Blocked members</h3>
+    {% if blocks %}
+    <div class="table-wrap"><table class="data"><tr><th>Member</th><th>Since</th><th></th></tr>
+      {% for b in blocks %}<tr><td>User#{{ b.blocked.pk }}</td><td>{{ b.created_at|date:"Y-m-d" }}</td>
+        <td><form method="post">{% csrf_token %}<button class="btn sm" formaction="{% url 'safety:unblock' b.blocked.pk %}">Unblock</button></form></td></tr>{% endfor %}
+    </table></div>
+    {% else %}<p class="muted">No blocked members.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Premium · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="row between">
+    <div><h1>Choose your plan</h1><p>The free experience stays genuinely useful. Premium improves convenience &amp; personalization only.</p></div>
+    {% if sub.is_paid %}<span class="tag green">Current: {{ sub.tier }}</span>{% else %}<span class="tag">Free tier</span>{% endif %}
+  </div>
+</div>
+
+<div class="alert info" style="max-width:1000px;margin:0 auto 1.2rem">
+  <strong>Non-negotiable:</strong> no paid access to unmatched inboxes, no purchase of consent, no guaranteed matches, no paid bypass of blocks or safety restrictions.
+</div>
+
+<div class="plans">
+  {% for tier, info in plans.items %}
+  <div class="plan {% if tier == 'PREMIUM' %}featured{% endif %}">
+    <div class="tier">INTIMLY {{ tier }}</div>
+    <div class="price"><span class="cur">₹</span>{{ info.price }}<span class="per">/month</span></div>
+    <ul>
+      {% if tier == 'FREE' %}
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Create &amp; manage profile</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Limited daily discovery ({{ info.discovery_daily }})</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Like, pass &amp; mutual matching</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Match-based messaging</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic privacy controls</li>
+      {% elif tier == 'PLUS' %}
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>More discovery ({{ info.discovery_daily }}/day)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Advanced filters</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Profile customization</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Basic analytics</li>
+      {% elif tier == 'PREMIUM' %}
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All Plus benefits</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Advanced compatibility insights</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>More recommendations</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Enhanced visibility controls</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Premium support</li>
+      {% elif tier == 'ELITE' %}
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>All Premium benefits</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Enhanced personalization</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Premium presentation</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Extra privacy controls</li>
+      {% endif %}
+    </ul>
+    <form method="post" action="{% url 'billing:subscribe' tier %}">{% csrf_token %}
+      <div class="checkbox-row" style="margin-bottom:.7rem;font-size:.82rem">
+        <input type="checkbox" name="auto_renew" id="ar-{{ tier }}" style="width:18px;height:18px;accent-color:var(--gold)">
+        <label for="ar-{{ tier }}" style="margin:0;color:var(--muted)">Auto-renew monthly</label>
+      </div>
+      <button class="btn {% if tier == 'FREE' %}ghost{% else %}primary{% endif %} block" {% if sub.tier == tier %}disabled{% endif %}>
+        {% if sub.tier == tier %}Current plan{% else %}Choose {{ tier }}{% endif %}
+      </button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card" style="margin-top:1.4rem;max-width:1000px;margin-left:auto;margin-right:auto">
+  <div class="row between">
+    <div><h3 style="margin:0">Add-ons</h3><p class="muted" style="margin:.2rem 0 0;font-size:.85rem">Boosts improve visibility only — never force a match.</p></div>
+    <div class="row tight">
+      <form method="post" action="{% url 'billing:boost' %}">{% csrf_token %}<button class="btn gold">Boost · ₹99 / 30 min</button></form>
+      {% if sub.is_paid %}<form method="post" action="{% url 'billing:cancel' %}">{% csrf_token %}<button class="btn ghost">Cancel auto-renew</button></form>{% endif %}
+      <a class="btn ghost" href="{% url 'billing:transactions' %}">Billing history</a>
+    </div>
+  </div>
+</div>
+<p class="muted-2 center" style="font-size:.76rem;margin-top:1.2rem">Illustrative pricing for product planning, not validated market pricing. Confirm app-store billing rules before launch.</p>
+{% endblock %}

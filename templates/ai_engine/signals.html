@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}AI safety signals{% endblock %}
+{% block content %}
+<div style="max-width:760px;margin:1.5rem auto">
+  <div class="card">
+    <h1>AI safety signals</h1>
+    <p class="muted">Module 13 — automated fraud & moderation flags on your account.</p>
+    <h3>Fraud signals</h3>
+    {% if signals %}{% for s in signals %}<div class="card tight" style="margin-bottom:.4rem"><span class="tag {{ s.risk_level }}">{{ s.risk_level|title }}</span> {{ s.get_signal_type_display }} <span class="muted">{{ s.created_at|date:"Y-m-d" }}</span></div>{% endfor %}
+    {% else %}<p class="muted">No fraud signals. Account looks healthy.</p>{% endif %}
+    <h3 style="margin-top:1rem">Moderation flags</h3>
+    {% if flags %}{% for f in flags %}<div class="card tight" style="margin-bottom:.4rem"><span class="tag">{{ f.flag_type }}</span> {{ f.severity }} {% if f.reviewed %}<span class="tag green">Reviewed</span>{% endif %}</div>{% endfor %}
+    {% else %}<p class="muted">No moderation flags.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

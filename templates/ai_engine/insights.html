@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Compatibility insights{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Compatibility with {{ other.profile.display_name }}</h1>
+    <p class="muted">Module 13 — a recommendation signal only. It never predicts attraction, sexual compatibility or consent.</p>
+    <div class="score-ring" style="font-size:1.6rem;margin-bottom:1rem">{{ score|floatformat:2 }} / 1.00</div>
+    <p class="muted">S = 0.35·I + 0.25·P + 0.20·H + 0.10·L + 0.10·A</p>
+    <div class="bar-row"><span class="lbl">Intention (I)</span><div class="bar"><span style="width:{% widthratio components.intention 1 100 %}%"></span></div></div>
+    <div class="bar-row"><span class="lbl">Preferences (P)</span><div class="bar"><span style="width:{% widthratio components.preferences 1 100 %}%"></span></div></div>
+    <div class="bar-row"><span class="lbl">Interests (H)</span><div class="bar"><span style="width:{% widthratio components.interests 1 100 %}%"></span></div></div>
+    <div class="bar-row"><span class="lbl">Language (L)</span><div class="bar"><span style="width:{% widthratio components.language 1 100 %}%"></span></div></div>
+    <div class="bar-row"><span class="lbl">Availability (A)</span><div class="bar"><span style="width:{% widthratio components.availability 1 100 %}%"></span></div></div>
+    <a class="btn" href="{% url 'accounts:public_profile' other.pk %}">Back to profile</a>
+  </div>
+</div>
+{% endblock %}

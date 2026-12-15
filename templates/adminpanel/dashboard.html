@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div style="max-width:1100px;margin:1.5rem auto">
+  <div class="section-title"><h1>Business dashboard</h1>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+      <a class="btn sm" href="{% url 'adminpanel:users' %}">Users</a>
+      <a class="btn sm" href="{% url 'adminpanel:verifications' %}">Verifications</a>
+      <a class="btn sm" href="{% url 'adminpanel:reports' %}">Reports</a>
+      <a class="btn sm" href="{% url 'adminpanel:billing' %}">Billing</a>
+      <a class="btn sm" href="{% url 'adminpanel:audit' %}">Audit log</a>
+    </div></div>
+  <p class="muted">Module 15 — central business management. Private messages, intimate images & identity documents are not freely accessible to admins; sensitive access is role-limited and audit-logged.</p>
+
+  <h2>Users</h2>
+  <div class="stat-grid" style="margin-bottom:1.25rem">
+    <div class="stat"><div class="num">{{ total_users }}</div><div class="lbl">Total users</div></div>
+    <div class="stat"><div class="num">{{ verified_adults }}</div><div class="lbl">Verified adults</div></div>
+    <div class="stat"><div class="num">{{ active_users }}</div><div class="lbl">Active</div></div>
+    <div class="stat"><div class="num">{{ new_today }}</div><div class="lbl">New (24h)</div></div>
+    <div class="stat"><div class="num">{{ profile_completion }}%</div><div class="lbl">Avg completion</div></div>
+    <div class="stat"><div class="num">{{ suspended }}</div><div class="lbl">Suspended</div></div>
+  </div>
+
+  <h2>Engagement</h2>
+  <div class="stat-grid" style="margin-bottom:1.25rem">
+    <div class="stat"><div class="num">{{ likes }}</div><div class="lbl">Likes</div></div>
+    <div class="stat"><div class="num">{{ matches }}</div><div class="lbl">Active matches</div></div>
+    <div class="stat"><div class="num">{{ messages_sent }}</div><div class="lbl">Messages</div></div>
+  </div>
+
+  <h2>Revenue & billing</h2>
+  <div class="stat-grid" style="margin-bottom:1.25rem">
+    <div class="stat"><div class="num">₹{{ revenue }}</div><div class="lbl">Revenue</div></div>
+    <div class="stat"><div class="num">{{ premium_members }}</div><div class="lbl">Premium members</div></div>
+    <div class="stat"><div class="num">{{ payment_failures }}</div><div class="lbl">Payment failures</div></div>
+    <div class="stat"><div class="num">{{ refunds }}</div><div class="lbl">Refunds</div></div>
+  </div>
+
+  <h2>Trust & safety</h2>
+  <div class="stat-grid" style="margin-bottom:1.25rem">
+    <div class="stat"><div class="num">{{ pending_verifications }}</div><div class="lbl">Pending verifications</div></div>
+    <div class="stat"><div class="num">{{ open_reports }}</div><div class="lbl">Open reports</div></div>
+    <div class="stat"><div class="num">{{ open_cases }}</div><div class="lbl">Open cases</div></div>
+    <div class="stat"><div class="num">{{ open_tickets }}</div><div class="lbl">Open tickets</div></div>
+  </div>
+</div>
+{% endblock %}

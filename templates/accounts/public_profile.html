@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load intimly_extras %}
+{% block title %}{{ other_profile.display_name }} · INTIMLY{% endblock %}
+{% block content %}
+<div class="crumb muted-2" style="margin-bottom:.6rem"><a href="{% url 'discovery:matches' %}">Matches</a> › {{ other_profile.display_name }}</div>
+
+<div class="grid" style="grid-template-columns:1fr 1.4fr;gap:1.2rem;align-items:start">
+  <div class="card flush">
+    {% with photos=other_profile.public_photos %}
+    {% if photos %}
+    <img src="{{ photos.first.image.url }}" alt="{{ other_profile.display_name }}" style="width:100%;aspect-ratio:4/5;object-fit:cover">
+    {% else %}
+    <div style="aspect-ratio:4/5;background:linear-gradient(135deg,var(--rose),var(--rose-2));display:grid;place-items:center;font-family:var(--font-serif);font-size:5rem;color:#fff">{{ other_profile.display_name|slice:":1"|upper }}</div>
+    {% endif %}
+    {% endwith %}
+    <div class="card-section">
+      <h1 style="margin:0">{{ other_profile.display_name }}, {{ other.display_age }}</h1>
+      <p class="muted" style="margin:.3rem 0 .8rem">{{ other_profile.city }} · {{ other_profile.occupation|default:"—" }}</p>
+      <div class="row tight" style="margin-bottom:1rem">
+        <span class="tag {% if other.is_verified_adult %}green{% else %}danger{% endif %}">{{ other.verification_level|title }}</span>
+        <span class="tag">FWB</span>
+        {% if matched %}<span class="tag green">✓ Matched</span>{% endif %}
+        {% if blocked %}<span class="tag danger">Blocked</span>{% endif %}
+      </div>
+      <div class="row tight">
+        {% if matched %}<a class="btn primary sm" href="{% url 'messaging:conversation_list' %}">Message</a>{% endif %}
+        {% if matched %}<a class="btn ghost sm" href="{% url 'insights:insights' other.pk %}">Compatibility</a>{% endif %}
+        <a class="btn ghost sm" href="{% url 'safety:report' other.pk %}">Report</a>
+        {% if blocked %}<a class="btn ghost sm" href="{% url 'safety:unblock' other.pk %}">Unblock</a>{% else %}<a class="btn ghost sm" href="{% url 'safety:block' other.pk %}">Block</a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="stack">
+    {% if other_profile.about_me %}
+    <div class="card"><h3 style="margin:0 0 .5rem">About</h3><p class="text-2" style="margin:0">{{ other_profile.about_me }}</p></div>
+    {% endif %}
+
+    <div class="card">
+      <h3 style="margin:0 0 .8rem">Identity &amp; lifestyle</h3>
+      <div class="grid grid-2" style="gap:.6rem 1rem;font-size:.9rem">
+        <div><span class="muted-2">Gender</span><br>{{ other_profile.gender_identity|default:"—" }}</div>
+        <div><span class="muted-2">Pronouns</span><br>{{ other_profile.pronouns|default:"—" }}</div>
+        <div><span class="muted-2">Orientation</span><br>{{ other_profile.sexual_orientation|default:"—" }}</div>
+        <div><span class="muted-2">Languages</span><br>{{ other_profile.languages|default:"—" }}</div>
+        <div><span class="muted-2">Lifestyle</span><br>{{ other_profile.lifestyle|default:"—" }}</div>
+      </div>
+    </div>
+
+    {% if other_profile.interests %}
+    <div class="card">
+      <h3 style="margin:0 0 .7rem">Interests</h3>
+      <div class="chip-list">{% for i in other_profile.interests|split:"," %}<span class="c">{{ i }}</span>{% endfor %}</div>
+    </div>
+    {% endif %}
+
+    {% if other_profile.public_photos %}
+    <div class="card">
+      <h3 style="margin:0 0 .7rem">Photos</h3>
+      <div class="photo-grid">{% for photo in other_profile.public_photos %}<div class="photo-cell"><img src="{{ photo.image.url }}" alt="photo"></div>{% endfor %}</div>
+    </div>
+    {% endif %}
+
+    {% if other_profile.prompt_answers.all %}
+    <div class="card">
+      <h3 style="margin:0 0 .7rem">Prompts</h3>
+      <div class="stack" style="gap:.6rem">
+      {% for a in other_profile.prompt_answers.all %}
+        <div class="card tight" style="background:var(--surface-2)"><div class="muted" style="font-size:.78rem;margin-bottom:.2rem">{{ a.prompt.text }}</div><div class="text-2">{{ a.answer }}</div></div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="alert info">
+      <strong>Consent is ongoing.</strong> A profile or past agreement is never automatic consent. Respect boundaries; report anything that feels off.
+    </div>
+  </div>
+</div>
+{% endblock %}

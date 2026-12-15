@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Compliance{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Compliance</h1>
+    <p class="muted">Module 15 — consent records, data requests, retention & legal documents.</p>
+    <div class="stat-grid" style="margin-bottom:1.25rem">
+      <div class="stat"><div class="num">{{ verifications }}</div><div class="lbl">Approved verifications</div></div>
+      <div class="stat"><div class="num">{{ data_requests }}</div><div class="lbl">Privacy/data requests</div></div>
+      <div class="stat"><div class="num">{{ refunds_pending }}</div><div class="lbl">Pending refunds</div></div>
+    </div>
+    <h3>Legal documents</h3>
+    <div class="table-wrap"><table class="data"><tr><th>Document</th><th>Version</th><th>Effective</th><th>Country</th></tr>
+      {% for d in docs %}<tr><td>{{ d.get_kind_display }}</td><td>{{ d.version }}</td><td>{{ d.effective_from }}</td><td>{{ d.country }}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

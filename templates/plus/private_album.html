@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Private album{% endblock %}
+{% block content %}
+<div style="max-width:760px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Private photo album</h1>
+    <p class="muted">Module 09 — private photos are only visible to members you explicitly grant access via selective sharing.</p>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="field"><label>Add private photo</label><input type="file" name="image" accept="image/*"></div>
+      <button class="btn primary" name="upload" type="submit">Add to album</button>
+    </form>
+    <h3 style="margin-top:1.5rem">Your private photos</h3>
+    {% if photos %}
+    <div class="photo-grid">{% for p in photos %}<div style="position:relative"><img src="{{ p.image.url }}"><span class="tag danger" style="position:absolute;top:6px;left:6px">Private</span></div>{% endfor %}</div>
+    {% else %}<p class="muted">No private photos. <a href="{% url 'plus:selective_sharing' %}">Manage sharing →</a></p>{% endif %}
+  </div>
+</div>
+{% endblock %}

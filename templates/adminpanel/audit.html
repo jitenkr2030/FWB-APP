@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Audit log</h1>
+    <p class="muted">Sensitive admin actions are tracked for review (Module 15).</p>
+    <div class="table-wrap"><table class="data"><tr><th>Actor</th><th>Action</th><th>Target</th><th>When</th></tr>
+      {% for l in logs %}<tr>
+        <td>{{ l.actor.email|default:l.actor.phone|default:"—" }}</td>
+        <td>{{ l.action }}</td><td>{{ l.target_user.email|default:l.target_user.phone|default:"—" }}</td>
+        <td>{{ l.created_at|date:"Y-m-d H:i" }}</td>
+      </tr>{% empty %}<tr><td colspan="4" class="muted">No audit entries.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

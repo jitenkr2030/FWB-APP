@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}FWB preferences & compatibility{% endblock %}
+{% block content %}
+<div style="max-width:760px;margin:1.5rem auto">
+  <div class="card">
+    <h1>FWB preferences & compatibility</h1>
+    <p class="muted">Module 05 — these are editable <em>compatibility attributes</em>, not relationship categories. INTIMLY has exactly one category: Friends with Benefits. They help two adults understand whether expectations align <strong>before</strong> matching.</p>
+    <form method="post">{% csrf_token %}
+      <div class="grid grid-2">
+        <div class="field"><label>Preferred age range (min)</label><input type="number" name="preferred_age_min" value="{{ prefs.preferred_age_min }}"></div>
+        <div class="field"><label>Preferred age range (max)</label><input type="number" name="preferred_age_max" value="{{ prefs.preferred_age_max }}"></div>
+        <div class="field"><label>Preferred genders (comma separated)</label><input name="preferred_genders" value="{{ prefs.preferred_genders }}"></div>
+        <div class="field"><label>Orientation compatibility</label><input name="orientation_compatibility" value="{{ prefs.orientation_compatibility }}"></div>
+        <div class="field"><label>Preferred city</label><input name="preferred_city" value="{{ prefs.preferred_city }}"></div>
+        <div class="field"><label>Max distance (km)</label><input type="number" name="max_distance_km" value="{{ prefs.max_distance_km }}"></div>
+        <div class="field"><label>Preferred languages</label><input name="preferred_languages" value="{{ prefs.preferred_languages }}"></div>
+        <div class="field"><label>Shared interests</label><input name="shared_interests" value="{{ prefs.shared_interests }}"></div>
+        <div class="field"><label>Lifestyle match</label><input name="lifestyle_match" value="{{ prefs.lifestyle_match }}"></div>
+      </div>
+      <div class="grid grid-3">
+        <div class="field"><label>Communication</label><select name="communication_preference">{% for c in prefs.COMMUNICATION_CHOICES %}<option value="{{ c.0 }}" {% if prefs.communication_preference == c.0 %}selected{% endif %}>{{ c.1 }}</option>{% endfor %}</select></div>
+        <div class="field"><label>Meeting</label><select name="meeting_preference">{% for c in prefs.MEETING_CHOICES %}<option value="{{ c.0 }}" {% if prefs.meeting_preference == c.0 %}selected{% endif %}>{{ c.1 }}</option>{% endfor %}</select></div>
+        <div class="field"><label>Availability</label><select name="availability">{% for c in prefs.AVAILABILITY_CHOICES %}<option value="{{ c.0 }}" {% if prefs.availability == c.0 %}selected{% endif %}>{{ c.1 }}</option>{% endfor %}</select></div>
+        <div class="field"><label>Exclusivity</label><select name="exclusivity_expectation">{% for c in prefs.EXCLUSIVITY_CHOICES %}<option value="{{ c.0 }}" {% if prefs.exclusivity_expectation == c.0 %}selected{% endif %}>{{ c.1 }}</option>{% endfor %}</select></div>
+        <div class="field"><label>Privacy expectation</label><select name="privacy_expectation">{% for c in prefs.PRIVACY_CHOICES %}<option value="{{ c.0 }}" {% if prefs.privacy_expectation == c.0 %}selected{% endif %}>{{ c.1 }}</option>{% endfor %}</select></div>
+      </div>
+      <button class="btn primary" type="submit">Save preferences</button>
+      <a class="btn" href="{% url 'preferences:boundaries' %}">Boundaries</a>
+      <a class="btn" href="{% url 'preferences:questionnaire' %}">Expectations questionnaire</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

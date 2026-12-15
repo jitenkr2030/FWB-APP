@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ ticket.subject }}{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:1.5rem auto">
+  <div class="card">
+    <div class="section-title"><h1>{{ ticket.subject }}</h1><span class="tag {% if ticket.status == 'resolved' %}green{% endif %}">{{ ticket.get_status_display }}</span></div>
+    <p class="muted">Topic: {{ ticket.get_topic_display }} · Created {{ ticket.created_at|date:"Y-m-d" }}</p>
+    <div class="chat-msgs" style="max-height:none">
+      {% for m in ticket.messages.all %}
+        <div class="msg {% if m.sender == user %}me{% else %}them{% endif %}">{{ m.body }}<div class="time">{{ m.created_at|date:"Y-m-d H:i" }}</div></div>
+      {% endfor %}
+    </div>
+    <form class="chat-input" method="post">{% csrf_token %}
+      <input type="text" name="body" placeholder="Reply…"><button class="btn primary">Send</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

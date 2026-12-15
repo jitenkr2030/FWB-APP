@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Icebreakers{% endblock %}
+{% block content %}
+<div style="max-width:640px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Conversation icebreakers for {{ other.profile.display_name }}</h1>
+    <p class="muted">Module 13 — respectful, AI-suggested openers. Use one as-is or as inspiration. Always respect the other person's boundaries.</p>
+    <ul>
+      {% for p in prompts %}<li style="margin-bottom:.6rem;padding:.6rem;background:var(--bg-elev);border-radius:9px">{{ p }}</li>{% endfor %}
+    </ul>
+    <a class="btn primary" href="{% url 'messaging:conversation_list' %}">Open chats</a>
+  </div>
+</div>
+{% endblock %}

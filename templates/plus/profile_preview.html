@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Profile preview{% endblock %}
+{% block content %}
+<div style="max-width:760px;margin:1.5rem auto">
+  {% if screenshot_warning %}
+  <div class="flash flash-warning">⚠ Screenshot prevention is not guaranteed across devices. Share with discretion.</div>
+  {% endif %}
+  <div class="card">
+    <div class="section-title"><h1>Profile preview</h1><span class="tag">As others see you</span></div>
+    <p class="muted">Module 04 — this is exactly how a matched member views your profile. DOB is never shown; only your verified age.</p>
+    <h2>{{ profile.display_name }}</h2>
+    <div class="muted">{{ profile.user.display_age }}y · {{ profile.city }}, {{ profile.country }} · <span class="tag green">{{ profile.user.verification_level|title }}</span> <span class="tag">FWB</span></div>
+    <div class="photo-grid" style="margin:1rem 0">
+      {% for photo in profile.public_photos %}<img src="{{ photo.image.url }}" alt="photo">{% endfor %}
+    </div>
+    <div class="grid grid-2">
+      <div><span class="muted">Gender:</span> {{ profile.gender_identity|default:"—" }}</div>
+      <div><span class="muted">Pronouns:</span> {{ profile.pronouns|default:"—" }}</div>
+      <div><span class="muted">Interests:</span> {{ profile.interests|default:"—" }}</div>
+      <div><span class="muted">Languages:</span> {{ profile.languages|default:"—" }}</div>
+    </div>
+    {% if profile.about_me %}<h3 style="margin-top:1rem">About</h3><p>{{ profile.about_me }}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Regional settings{% endblock %}
+{% block content %}
+<div style="max-width:680px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Regional settings</h1>
+    <p class="muted">Module 17 — multiple countries, currencies, languages & regional age-assurance. Additional countries are enabled through configuration.</p>
+    <div class="flash flash-info">Current market: <strong>{{ current }}</strong></div>
+    <form method="post">{% csrf_token %}
+      <div class="field"><label>Country</label><select name="country">
+        <option value="IN" {% if current == 'IN' %}selected{% endif %}>India (IN)</option>
+        {% for c in countries %}<option value="{{ c.code }}" {% if current == c.code %}selected{% endif %}>{{ c.name }} ({{ c.code }})</option>{% endfor %}
+      </select></div>
+      <div class="field"><label>Language</label><select name="language">
+        <option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option>
+      </select></div>
+      <button class="btn primary" type="submit">Save settings</button>
+    </form>
+    {% if countries %}
+    <h3 style="margin-top:1.5rem">Enabled countries</h3>
+    <div class="table-wrap"><table class="data"><tr><th>Code</th><th>Name</th><th>Currency</th><th>Min age</th><th>Plus</th><th>Premium</th><th>Elite</th></tr>
+      {% for c in countries %}<tr><td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.currency }}</td><td>{{ c.min_age }}</td><td>₹{{ c.price_plus }}</td><td>₹{{ c.price_premium }}</td><td>₹{{ c.price_elite }}</td></tr>{% endfor %}
+    </table></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

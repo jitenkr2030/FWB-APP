@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load intimly_extras %}
+{% block title %}{{ other.profile.display_name }} · Match{% endblock %}
+{% block content %}
+<div class="crumb muted-2"><a href="{% url 'discovery:matches' %}">Matches</a> › {{ other.profile.display_name }}</div>
+
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start">
+  <div class="card flush">
+    {% with photos=other.profile.public_photos %}
+    {% if photos %}
+    <img src="{{ photos.first.image.url }}" alt="{{ other.profile.display_name }}" style="width:100%;aspect-ratio:4/5;object-fit:cover">
+    {% else %}
+    <div style="aspect-ratio:4/5;background:linear-gradient(135deg,var(--rose),var(--rose-2));display:grid;place-items:center;font-family:var(--font-serif);font-size:5rem;color:#fff">{{ other.profile.display_name|slice:":1"|upper }}</div>
+    {% endif %}
+    {% endwith %}
+    <div class="card-section">
+      <div class="row between">
+        <div>
+          <h1 style="margin:0">{{ other.profile.display_name }}, {{ other.display_age }}</h1>
+          <p class="muted" style="margin:.3rem 0 0">{{ other.profile.city }} · {{ other.profile.occupation|default:"—" }}</p>
+        </div>
+        <span class="tag green">{{ other.verification_level|title }}</span>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin:.8rem 0 0">Matched {{ match.created_at|date:"j M Y" }}</p>
+      <div class="row tight" style="margin-top:1rem">
+        <a class="btn primary" href="{% url 'messaging:conversation' match.pk %}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.7L3 21l1.3-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          Message
+        </a>
+        <a class="btn ghost" href="{% url 'accounts:public_profile' other.pk %}">Full profile</a>
+        <form method="post" style="display:inline">{% csrf_token %}
+          <button class="btn danger" formaction="{% url 'discovery:unmatch' match.pk %}" data-confirm="Unmatch with {{ other.profile.display_name }}? The conversation will close.">Unmatch</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <div class="section-title"><h2 style="margin:0">Compatibility</h2><span class="tag gold">★ {% widthratio score.score 1 100 %}%</span></div>
+      <p class="muted" style="font-size:.85rem">A recommendation signal only. It never predicts attraction, sexual compatibility or consent.</p>
+      <div class="bar-row"><span class="lbl">Intention · 0.35</span><span class="bar"><span style="width:{% widthratio score.intention 1 100 %}%"></span></span><span class="val">{% widthratio score.intention 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Preferences · 0.25</span><span class="bar"><span style="width:{% widthratio score.preferences 1 100 %}%"></span></span><span class="val">{% widthratio score.preferences 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Interests · 0.20</span><span class="bar"><span style="width:{% widthratio score.interests 1 100 %}%"></span></span><span class="val">{% widthratio score.interests 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Language · 0.10</span><span class="bar"><span style="width:{% widthratio score.language 1 100 %}%"></span></span><span class="val">{% widthratio score.language 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Availability · 0.10</span><span class="bar"><span style="width:{% widthratio score.availability 1 100 %}%"></span></span><span class="val">{% widthratio score.availability 1 100 %}</span></div>
+      <p class="help-text" style="margin:.7rem 0 0">S = 0.35·I + 0.25·P + 0.20·H + 0.10·L + 0.10·A</p>
+    </div>
+
+    {% if other.profile.about_me %}
+    <div class="card">
+      <h3 style="margin:0 0 .5rem">About</h3>
+      <p class="text-2" style="margin:0">{{ other.profile.about_me }}</p>
+    </div>
+    {% endif %}
+
+    {% if other.profile.interests %}
+    <div class="card">
+      <h3 style="margin:0 0 .7rem">Interests</h3>
+      <div class="chip-list">
+        {% for i in other.profile.interests|split:"," %}<span class="c">{{ i|strip }}</span>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

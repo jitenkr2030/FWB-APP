@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Safety check-ins{% endblock %}
+{% block content %}
+<div style="max-width:680px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Safety check-ins</h1>
+    <p class="muted">Module 10 — schedule a check-in before a meet. If you don't respond, INTIMLY can escalate to your trusted contact or emergency resources.</p>
+    <form method="post" style="display:flex;gap:.5rem;align-items:end">{% csrf_token %}
+      <div class="field" style="margin:0"><label>Check in at</label><input type="datetime-local" name="when"></div>
+      <button class="btn primary" name="schedule" type="submit">Schedule</button>
+    </form>
+    <h3 style="margin-top:1.5rem">Your check-ins</h3>
+    {% if checkins %}
+    {% for ci in checkins %}
+      <div class="card tight" style="margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:center">
+        <div>Scheduled {{ ci.scheduled_for|date:"Y-m-d H:i" }} · <span class="tag">{{ ci.status }}</span></div>
+        {% if not ci.responded_at %}
+        <form method="post">{% csrf_token %}
+          <input type="hidden" name="id" value="{{ ci.pk }}">
+          <select name="status"><option value="safe">I'm safe</option><option value="help">Need help</option></select>
+          <button class="btn sm primary" name="respond">Respond</button>
+        </form>{% endif %}
+      </div>
+    {% endfor %}
+    {% else %}<p class="muted">No check-ins scheduled.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

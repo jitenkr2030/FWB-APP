@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Boundaries{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Boundary management</h1>
+    <p class="muted">Module 05 — communicate what you're comfortable with and what you don't want. <strong>Consent is always freely given, specific and ongoing. A profile preference or previous agreement is never automatic consent.</strong></p>
+    <form method="post">{% csrf_token %}
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Kind</label>
+          <select name="kind">
+            <option value="comfortable">Comfortable activities</option>
+            <option value="unwanted">Activities I do not want</option>
+            <option value="communication">Communication boundaries</option>
+            <option value="personal_space">Personal space preferences</option>
+            <option value="public_meeting">Public meeting preferences</option>
+            <option value="media_sharing">Photography & media sharing</option>
+            <option value="consent_withdrawal">Changing or withdrawing consent</option>
+          </select>
+        </div>
+        <div class="field"><label>Description</label><input name="description" placeholder="e.g. I only meet in public first"></div>
+      </div>
+      <button class="btn primary" name="add" type="submit">Add boundary</button>
+    </form>
+    <h3 style="margin-top:1.5rem">Your boundaries</h3>
+    {% for b in boundaries %}
+      <div class="card tight" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;gap:.5rem">
+        <div><span class="tag">{{ b.get_kind_display }}</span> {{ b.description }}</div>
+        <form method="post">{% csrf_token %}<input type="hidden" name="delete" value="{{ b.pk }}"><button class="btn sm danger" data-confirm="Remove?">Remove</button></form>
+      </div>
+    {% empty %}<p class="muted">No boundaries set yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

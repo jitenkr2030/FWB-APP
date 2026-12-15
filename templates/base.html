@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08080d">
+  <title>{% block title %}INTIMLY — Friends with Benefits{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% block topbar %}
+{% if user.is_authenticated %}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{% url 'discovery:feed' %}">
+      <span class="brand-mark">✦</span> INTIMLY
+    </a>
+    <nav class="mainnav">
+      <a href="{% url 'discovery:feed' %}" class="{% if request.resolver_match.namespace == 'discovery' and request.resolver_match.url_name == 'feed' %}active{% endif %}">Discover</a>
+      <a href="{% url 'discovery:matches' %}" class="{% if request.resolver_match.namespace == 'discovery' and request.resolver_match.url_name in 'matches,match_detail' %}active{% endif %}">Matches</a>
+      <a href="{% url 'messaging:conversation_list' %}" class="{% if request.resolver_match.namespace == 'messaging' %}active{% endif %}">Chats</a>
+      <a href="{% url 'accounts:my_profile' %}" class="{% if request.resolver_match.namespace == 'accounts' %}active{% endif %}">Profile</a>
+      <a href="{% url 'billing:plans' %}" class="{% if request.resolver_match.namespace == 'billing' %}active{% endif %}">Premium</a>
+      <a href="{% url 'plus:index' %}" class="{% if request.resolver_match.namespace == 'plus' %}active{% endif %}">More</a>
+      {% if user.is_staff %}<a href="{% url 'adminpanel:dashboard' %}" class="staff-link {% if request.resolver_match.namespace == 'adminpanel' %}active{% endif %}">Admin</a>{% endif %}
+    </nav>
+    {% with pp=user.profile.public_photos %}
+    <a class="user-chip" href="{% url 'accounts:my_profile' %}">
+      <span class="uname">{{ user.profile.display_name }}</span>
+      <span class="avatar">{% if pp %}<img src="{{ pp.first.image.url }}" alt="">{% else %}{{ user.profile.display_name|slice:":1"|upper }}{% endif %}</span>
+    </a>
+    {% endwith %}
+  </div>
+</header>
+{% endif %}
+{% endblock %}
+
+{% if messages %}
+<div class="flash-wrap">
+  {% for m in messages %}
+    <div class="flash flash-{{ m.tags|default:'info' }}">{{ m }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<main class="{% block main_class %}container{% endblock %}">
+  {% block content %}{% endblock %}
+</main>
+
+{% block footer %}
+{% if user.is_authenticated %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="top">
+      <div><span class="serif" style="font-weight:800">INTIMLY</span> · {{ RELATIONSHIP_CATEGORY }}</div>
+      <div class="footer-links">
+        <a href="{% url 'support:help_centre' %}">Help centre</a>
+        <a href="{% url 'support:safety_resources' %}">Safety resources</a>
+        <a href="{% url 'safety:centre' %}">Safety centre</a>
+        <a href="{% url 'accounts:account_lifecycle' %}">Account</a>
+        <a href="{% url 'growth:referral' %}">Refer & earn</a>
+        <a href="{% url 'accounts:logout' %}">Sign out</a>
+      </div>
+    </div>
+    <div class="footer-note">Strictly for adults {{ MIN_AGE }}+. One category: Friends with Benefits. Consent is always freely given, specific and ongoing.</div>
+  </div>
+</footer>
+{% endif %}
+{% endblock %}
+
+{% if user.is_authenticated %}
+<nav class="tabbar">
+  <div class="tabbar-inner">
+    <a href="{% url 'discovery:feed' %}" class="{% if request.resolver_match.namespace == 'discovery' and request.resolver_match.url_name == 'feed' %}active{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg>
+      <span>Discover</span>
+    </a>
+    <a href="{% url 'discovery:matches' %}" class="{% if request.resolver_match.namespace == 'discovery' and request.resolver_match.url_name in 'matches,match_detail' %}active{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      <span>Matches</span>
+    </a>
+    <a href="{% url 'messaging:conversation_list' %}" class="{% if request.resolver_match.namespace == 'messaging' %}active{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.7L3 21l1.3-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      <span>Chats</span>
+    </a>
+    <a href="{% url 'accounts:my_profile' %}" class="{% if request.resolver_match.namespace == 'accounts' %}active{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span>Profile</span>
+    </a>
+    <a href="{% url 'plus:index' %}" class="{% if request.resolver_match.namespace == 'plus' %}active{% endif %}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      <span>More</span>
+    </a>
+  </div>
+</nav>
+{% endif %}
+
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

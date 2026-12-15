@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Discover · INTIMLY{% endblock %}
+{% block head %}
+<style>
+  .swipe-card.peek { transform: scale(.95) translateY(14px); opacity: .92; }
+  .swipe-card.peek.peek-2 { transform: scale(.9) translateY(28px); opacity: .8; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Discover</h1>
+  <p>Verified adults, ranked by FWB compatibility. Drag the card or use the buttons.</p>
+</div>
+
+<div class="discovery-layout">
+  <div class="swipe-wrap">
+    {% if cards %}
+    {% with top=cards.0 %}
+    <div class="swipe-stage">
+      {% for score, cand, cs in cards %}
+      {% with photos=cand.profile.public_photos %}
+      <article class="swipe-card {% if not forloop.first %}peek{% endif %}{% if forloop.counter0 == 2 %} peek-2{% endif %}" {% if forloop.first %}data-top{% endif %}>
+        {% if photos %}
+        <img class="photo" src="{{ photos.first.image.url }}" alt="{{ cand.profile.display_name }}">
+        {% else %}
+        <div class="photo" style="background:linear-gradient(135deg,var(--rose),var(--rose-2));display:grid;place-items:center;font-family:var(--font-serif);font-size:5rem;color:#fff">{{ cand.profile.display_name|slice:":1"|upper }}</div>
+        {% endif %}
+        <div class="scrim"></div>
+        <div class="topbar-card">
+          <span class="tag" style="background:rgba(8,8,13,.55);backdrop-filter:blur(8px);color:#fff;border-color:rgba(255,255,255,.2)">FWB</span>
+          <span class="score-chip">★ {% widthratio cs.score 1 100 %}% match</span>
+        </div>
+        <div class="stamp like">Like</div>
+        <div class="stamp nope">Nope</div>
+        <div class="meta">
+          <div class="name">{{ cand.profile.display_name }} <span class="age">{{ cand.display_age }}</span></div>
+          <div class="sub">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {{ cand.profile.city }}
+            {% if cand.profile.occupation %}· {{ cand.profile.occupation }}{% endif %}
+          </div>
+          {% with pa=cand.profile.prompt_answers.first %}{% if pa %}
+          <div class="prompt-teaser">“{{ pa.answer }}”</div>
+          {% endif %}{% endwith %}
+        </div>
+        <form class="like-form" method="post" action="{% url 'discovery:like' cand.pk %}" style="display:none">{% csrf_token %}</form>
+        <form class="pass-form" method="post" action="{% url 'discovery:pass' cand.pk %}" style="display:none">{% csrf_token %}</form>
+      </article>
+      {% endwith %}
+      {% endfor %}
+    </div>
+
+    <div class="swipe-controls">
+      <button class="act pass" data-act="pass" aria-label="Pass" title="Pass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <a class="act super" href="{% url 'accounts:public_profile' top.1.pk %}" aria-label="View profile" title="View profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      </a>
+      <button class="act like" data-act="like" aria-label="Like" title="Like">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      </button>
+    </div>
+
+    <p class="muted center" style="font-size:.8rem;margin-top:1rem">
+      Swipe right to like, left to pass. A match happens only when interest is mutual.
+    </p>
+    {% endwith %}
+    {% else %}
+    <div class="swipe-empty card">
+      <div class="empty-state">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>You're all caught up</h3>
+        <p>New verified adults appear here as they join. Adjust your preferences to widen the pool, or come back tomorrow — daily discovery keeps connections intentional.</p>
+        <div class="row" style="justify-content:center;margin-top:1rem">
+          <a class="btn ghost sm" href="{% url 'preferences:edit' %}">Edit preferences</a>
+          <a class="btn primary sm" href="{% url 'billing:plans' %}">Get more discovery</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="discovery-side">
+    <div class="card center">
+      <h3 style="margin:0 0 1rem">Daily discovery</h3>
+      <div class="dial-ring" style="--p:{% if remaining %}100{% else %}0{% endif %}">
+        <div class="core"><div><div class="n">{{ remaining }}</div><div class="l">remaining</div></div></div>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin:1rem 0 0">Likes &amp; passes are free. Mutual interest opens a private chat — no payment forces a match.</p>
+    </div>
+
+    {% if cards %}
+    {% with top=cards.0 %}
+    <div class="card">
+      <div class="section-title" style="margin-bottom:.7rem"><h3 style="margin:0">Top compatibility</h3><span class="score-chip" style="background:transparent;border:0;padding:0">★ {% widthratio top.2.score 1 100 %}%</span></div>
+      <p class="muted" style="font-size:.82rem;margin:0 0 .8rem">{{ top.1.profile.display_name }}, {{ top.1.display_age }} · {{ top.1.profile.city }}</p>
+      <div class="bar-row"><span class="lbl">Intention</span><span class="bar"><span style="width:{% widthratio top.2.intention 1 100 %}%"></span></span><span class="val">{% widthratio top.2.intention 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Preferences</span><span class="bar"><span style="width:{% widthratio top.2.preferences 1 100 %}%"></span></span><span class="val">{% widthratio top.2.preferences 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Interests</span><span class="bar"><span style="width:{% widthratio top.2.interests 1 100 %}%"></span></span><span class="val">{% widthratio top.2.interests 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Language</span><span class="bar"><span style="width:{% widthratio top.2.language 1 100 %}%"></span></span><span class="val">{% widthratio top.2.language 1 100 %}</span></div>
+      <div class="bar-row"><span class="lbl">Availability</span><span class="bar"><span style="width:{% widthratio top.2.availability 1 100 %}%"></span></span><span class="val">{% widthratio top.2.availability 1 100 %}</span></div>
+      <p class="help-text" style="margin:.7rem 0 0">S = 0.35·I + 0.25·P + 0.20·H + 0.10·L + 0.10·A — a signal, never a verdict.</p>
+    </div>
+    {% endwith %}
+    {% endif %}
+
+    <div class="card">
+      <span class="tag gold">The INTIMLY rule</span>
+      <h3 style="margin:.7rem 0 .3rem">One category</h3>
+      <p class="muted" style="font-size:.88rem;margin:0">Friends with Benefits — only. Your preferences refine compatibility within FWB; they never create separate categories.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

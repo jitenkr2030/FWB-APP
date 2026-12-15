@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Trusted contacts{% endblock %}
+{% block content %}
+<div style="max-width:680px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Trusted contacts</h1>
+    <p class="muted">Module 10 — optional contact who can be reached in a safety situation.</p>
+    <form method="post" style="display:flex;gap:.5rem;flex-wrap:wrap">{% csrf_token %}
+      <input name="name" placeholder="Name" style="flex:1;min-width:120px">
+      <input name="phone" placeholder="Phone" style="flex:1;min-width:120px">
+      <button class="btn primary" name="add" type="submit">Add</button>
+    </form>
+    <h3 style="margin-top:1.5rem">Your trusted contacts</h3>
+    {% if contacts %}
+    <div class="table-wrap"><table class="data"><tr><th>Name</th><th>Phone</th><th></th></tr>
+      {% for c in contacts %}<tr><td>{{ c.name }}</td><td>{{ c.phone }}</td>
+        <td><form method="post">{% csrf_token %}<input type="hidden" name="remove" value="{{ c.pk }}"><button class="btn sm danger">Remove</button></form></td></tr>{% endfor %}
+    </table></div>
+    {% else %}<p class="muted">No trusted contacts.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

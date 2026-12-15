@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Reported profiles{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Reported profiles</h1>
+    <p class="muted">Module 15/13 — review queue, safety-prioritized (critical/high first).</p>
+    <div class="table-wrap"><table class="data"><tr><th>Risk</th><th>Reason</th><th>Reported</th><th>Reporter</th><th>Status</th></tr>
+      {% for r in reports %}<tr>
+        <td><span class="tag {{ r.risk_level }}">{{ r.risk_level }}</span></td>
+        <td>{{ r.get_reason_display }}</td>
+        <td>{{ r.reported_user.email|default:r.reported_user.phone }}</td>
+        <td>{{ r.reporter.email|default:r.reporter.email|default:"—" }}</td>
+        <td><span class="tag">{{ r.get_status_display }}</span></td>
+      </tr>{% empty %}<tr><td colspan="5" class="muted">No open reports.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

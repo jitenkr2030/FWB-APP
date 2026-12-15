@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Payment management{% endblock %}
+{% block content %}
+<div style="max-width:1000px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Transactions</h1>
+    <div class="table-wrap"><table class="data"><tr><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+      {% for t in transactions %}<tr>
+        <td>{{ t.user.email|default:t.user.phone }}</td><td>{{ t.get_txn_type_display }}</td>
+        <td>₹{{ t.amount }}</td><td><span class="tag {% if t.status == 'success' %}green{% elif t.status == 'failed' %}danger{% endif %}">{{ t.status }}</span></td>
+        <td>{{ t.created_at|date:"Y-m-d H:i" }}</td>
+      </tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

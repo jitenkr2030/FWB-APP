@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Promotions{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Promotion management</h1>
+    <p class="muted">Module 15/16 — coupons, offers and campaigns.</p>
+    <form method="post" class="card tight" style="margin-bottom:1rem">{% csrf_token %}
+      <div class="grid grid-2">
+        <div class="field"><label>Name</label><input name="name"></div>
+        <div class="field"><label>Code</label><input name="code"></div>
+        <div class="field"><label>Kind</label><select name="kind"><option value="discount">Discount</option><option value="credits">Referral credits</option><option value="free_trial">Free trial</option><option value="spotlight">Spotlight</option></select></div>
+        <div class="field"><label>Value</label><input name="value" type="number"></div>
+        <div class="field"><label>Starts</label><input name="starts_at" type="date"></div>
+        <div class="field"><label>Ends</label><input name="ends_at" type="date"></div>
+        <div class="field"><label>Country</label><input name="country" maxlength="2"></div>
+      </div>
+      <button class="btn primary" type="submit">Create promotion</button>
+    </form>
+    <div class="table-wrap"><table class="data"><tr><th>Name</th><th>Code</th><th>Kind</th><th>Value</th><th>Active</th></tr>
+      {% for p in promos %}<tr><td>{{ p.name }}</td><td>{{ p.code }}</td><td>{{ p.kind }}</td><td>{{ p.value }}</td><td>{% if p.is_active %}<span class="tag green">Yes</span>{% else %}No{% endif %}</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

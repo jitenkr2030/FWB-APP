@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:1.5rem auto">
+  <div class="card">
+    <span class="tag">{{ article.category }}</span>
+    <h1>{{ article.title }}</h1>
+    <p style="white-space:pre-wrap">{{ article.body }}</p>
+    <a class="btn" href="{% url 'support:help_centre' %}">← Back to help centre</a>
+  </div>
+</div>
+{% endblock %}

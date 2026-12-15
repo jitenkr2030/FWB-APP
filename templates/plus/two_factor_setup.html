@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Two-factor authentication{% endblock %}
+{% block content %}
+<div style="max-width:520px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Two-factor authentication</h1>
+    <p class="muted">Module 01 — add an extra layer of security to your account.</p>
+    <div class="stat-grid" style="margin-bottom:1rem">
+      <div class="stat"><div class="num">{% if user.two_factor_enabled %}On{% else %}Off{% endif %}</div><div class="lbl">2FA status</div></div>
+    </div>
+    <form method="post">{% csrf_token %}
+      <div class="field checkbox-row"><input type="checkbox" name="enable" id="en" {% if user.two_factor_enabled %}checked{% endif %}><label for="en" style="margin:0">Enable two-factor authentication</label></div>
+      <button class="btn primary" type="submit">Save</button>
+    </form>
+    <p class="muted" style="font-size:.8rem;margin-top:1rem">In production this binds a TOTP authenticator app; the toggle here records the preference server-side.</p>
+  </div>
+</div>
+{% endblock %}

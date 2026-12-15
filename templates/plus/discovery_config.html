@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Discovery config{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Discovery management</h1>
+    <p class="muted">Module 15 — configure member discoverability & eligibility.</p>
+    <div class="table-wrap"><table class="data"><tr><th>Member</th><th>City</th><th>Verification</th><th>Hidden</th><th></th></tr>
+      {% for u in users %}<tr>
+        <td>{{ u.email|default:u.phone }}</td><td>{{ u.profile.city }}</td>
+        <td><span class="tag green">{{ u.verification_level }}</span></td>
+        <td>{% if u.profile.is_hidden %}<span class="tag danger">Yes</span>{% else %}No{% endif %}</td>
+        <td><form method="post">{% csrf_token %}<input type="hidden" name="user_id" value="{{ u.pk }}">
+          <label style="font-size:.8rem"><input type="checkbox" name="hidden" {% if u.profile.is_hidden %}checked{% endif %}> Hide</label>
+          <button class="btn sm" type="submit">Apply</button></form></td>
+      </tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

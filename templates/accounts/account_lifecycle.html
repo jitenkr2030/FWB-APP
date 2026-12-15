@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Account &amp; sessions · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Account &amp; sessions</h1>
+  <p>Pause, reactivate or delete your account, and review devices &amp; sessions.</p>
+</div>
+
+<div style="max-width:760px;margin:0 auto">
+<div class="stat-grid" style="margin-bottom:1.2rem">
+  <div class="stat"><div class="num grad-text">{{ user.account_status|title }}</div><div class="lbl">Account status</div></div>
+  <div class="stat"><div class="num">{{ sessions.count }}</div><div class="lbl">Active sessions</div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin:0 0 .8rem">Account actions</h3>
+  <form method="post">{% csrf_token %}
+    <div class="row tight">
+      <button class="btn" name="action" value="pause">Pause profile</button>
+      <button class="btn ghost" name="action" value="reactivate">Reactivate</button>
+      <a class="btn ghost" href="{% url 'accounts:data_export' %}">Download my data</a>
+      <button class="btn danger" name="action" value="delete" data-confirm="Permanently delete your account? This can't be undone.">Delete account</button>
+    </div>
+  </form>
+  <p class="muted" style="font-size:.82rem;margin:.8rem 0 0">Pausing hides you from discovery; reactivate anytime. Deletion is permanent after the grace period.</p>
+</div>
+
+<div class="card" style="margin-top:1.2rem">
+  <h3 style="margin:0 0 .8rem">Devices &amp; sessions</h3>
+  <div class="table-wrap">
+    <table class="data">
+      <tr><th>Device</th><th>IP address</th><th>Last seen</th><th>Flag</th></tr>
+      {% for s in sessions %}
+      <tr>
+        <td>{{ s.device_label|slice:":48" }}</td>
+        <td>{{ s.ip_address }}</td>
+        <td>{{ s.last_seen|date:"j M Y, H:i" }}</td>
+        <td>{% if s.is_suspicious %}<span class="tag danger">Suspicious</span>{% elif s.is_current %}<span class="tag green">Current</span>{% else %}—{% endif %}</td>
+      </tr>
+      {% empty %}<tr><td colspan="4" class="muted">No recorded sessions.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+
+<div class="card" style="margin-top:1.2rem">
+  <h3 style="margin:0 0 .8rem">Security</h3>
+  <div class="row tight">
+    <a class="btn ghost sm" href="{% url 'plus:two_factor_setup' %}">Two-factor authentication</a>
+    <a class="btn ghost sm" href="{% url 'plus:password_reset_request' %}">Change password</a>
+    <a class="btn ghost sm" href="{% url 'plus:identity_verification' %}">Identity verification</a>
+  </div>
+</div>
+</div>
+{% endblock %}

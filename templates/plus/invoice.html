@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ invoice.invoice_number }}{% endblock %}
+{% block content %}
+<div style="max-width:640px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Invoice {{ invoice.invoice_number }}</h1>
+    <p class="muted">Module 11 — billing record.</p>
+    <div class="grid grid-2">
+      <div><span class="muted">Type:</span> {{ txn.get_txn_type_display }}</div>
+      <div><span class="muted">Amount:</span> ₹{{ txn.amount }} {{ txn.currency }}</div>
+      <div><span class="muted">Status:</span> <span class="tag green">{{ txn.status|title }}</span></div>
+      <div><span class="muted">Date:</span> {{ txn.created_at|date:"Y-m-d" }}</div>
+      <div><span class="muted">Reference:</span> {{ txn.gateway_ref }}</div>
+      <div><span class="muted">Invoice:</span> {{ invoice.invoice_number }}</div>
+    </div>
+    <p class="muted" style="margin-top:1rem">Billed to: {{ txn.user.email|default:txn.user.phone }}</p>
+    <a class="btn" href="{% url 'billing:transactions' %}">← Billing history</a>
+  </div>
+</div>
+{% endblock %}

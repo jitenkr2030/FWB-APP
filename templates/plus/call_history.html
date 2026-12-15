@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Call history{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Call history</h1>
+    <p class="muted">Module 08 — optional record of audio/video call invitations.</p>
+    <div class="table-wrap"><table class="data"><tr><th>Type</th><th>Caller</th><th>Callee</th><th>Status</th><th>When</th></tr>
+      {% for c in calls %}<tr>
+        <td><span class="tag">{{ c.kind|title }}</span></td>
+        <td>{{ c.caller.profile.display_name }}</td><td>{{ c.callee.profile.display_name }}</td>
+        <td><span class="tag {% if c.status == 'accepted' %}green{% elif c.status == 'blocked' %}danger{% endif %}">{{ c.status|title }}</span></td>
+        <td>{{ c.invited_at|date:"Y-m-d H:i" }}</td>
+      </tr>{% empty %}<tr><td colspan="5" class="muted">No calls yet.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

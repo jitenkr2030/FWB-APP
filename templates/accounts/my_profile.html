@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load intimly_extras %}
+{% block title %}My profile · INTIMLY{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="row between">
+    <div><h1>My profile</h1><p>This is how verified members see you.</p></div>
+    <div class="row tight">
+      <a class="btn ghost sm" href="{% url 'accounts:profile_basics' %}">Edit</a>
+      <a class="btn ghost sm" href="{% url 'accounts:my_photos' %}">Photos</a>
+      <a class="btn ghost sm" href="{% url 'accounts:my_prompts' %}">Prompts</a>
+      <a class="btn primary sm" href="{% url 'accounts:public_profile' user.pk %}">Preview as visitor</a>
+    </div>
+  </div>
+</div>
+
+<div class="grid" style="grid-template-columns:1fr 1.4fr;gap:1.2rem;align-items:start">
+  <div class="card flush">
+    {% with photos=profile.public_photos %}
+    {% if photos %}
+    <img src="{{ photos.first.image.url }}" alt="{{ profile.display_name }}" style="width:100%;aspect-ratio:4/5;object-fit:cover">
+    {% else %}
+    <div style="aspect-ratio:4/5;background:linear-gradient(135deg,var(--rose),var(--rose-2));display:grid;place-items:center;font-family:var(--font-serif);font-size:5rem;color:#fff">{{ profile.display_name|slice:":1"|upper }}</div>
+    {% endif %}
+    {% endwith %}
+    <div class="card-section">
+      <h2 style="margin:0">{{ profile.display_name }}, {{ user.display_age }}</h2>
+      <p class="muted" style="margin:.3rem 0 .8rem">{{ profile.city }}, {{ profile.country }}</p>
+      <div class="row tight" style="margin-bottom:1rem">
+        <span class="tag {% if user.is_verified_adult %}green{% else %}danger{% endif %}">{{ user.verification_level|title }}</span>
+        <span class="tag">FWB</span>
+      </div>
+      <div class="muted" style="font-size:.82rem;margin-bottom:.4rem">Profile completeness</div>
+      <div class="completeness"><span style="width:{{ profile.completeness_pct }}%"></span></div>
+      <div class="row between"><span class="muted" style="font-size:.78rem">{{ profile.completeness_pct }}% complete</span>
+        {% if profile.completeness_pct < 80 %}<a class="muted" style="font-size:.78rem" href="{% url 'accounts:profile_basics' %}">Improve →</a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="stack">
+    {% if profile.about_me %}
+    <div class="card"><h3 style="margin:0 0 .5rem">About me</h3><p class="text-2" style="margin:0">{{ profile.about_me }}</p></div>
+    {% endif %}
+
+    <div class="card">
+      <h3 style="margin:0 0 .8rem">Identity &amp; lifestyle</h3>
+      <div class="grid grid-2" style="gap:.6rem 1rem;font-size:.9rem">
+        <div><span class="muted-2">Gender</span><br>{{ profile.gender_identity|default:"—" }}</div>
+        <div><span class="muted-2">Pronouns</span><br>{{ profile.pronouns|default:"—" }}</div>
+        <div><span class="muted-2">Orientation</span><br>{{ profile.sexual_orientation|default:"—" }}</div>
+        <div><span class="muted-2">Languages</span><br>{{ profile.languages|default:"—" }}</div>
+        <div><span class="muted-2">Occupation</span><br>{{ profile.occupation|default:"—" }}</div>
+        <div><span class="muted-2">Education</span><br>{{ profile.education|default:"—" }}</div>
+        <div><span class="muted-2">Lifestyle</span><br>{{ profile.lifestyle|default:"—" }}</div>
+      </div>
+    </div>
+
+    {% if profile.interests %}
+    <div class="card">
+      <h3 style="margin:0 0 .7rem">Interests</h3>
+      <div class="chip-list">{% for i in profile.interests|split:"," %}<span class="c">{{ i }}</span>{% endfor %}</div>
+    </div>
+    {% endif %}
+
+    {% if profile.public_photos %}
+    <div class="card">
+      <h3 style="margin:0 0 .7rem">Photos</h3>
+      <div class="photo-grid">{% for photo in profile.public_photos %}<div class="photo-cell"><img src="{{ photo.image.url }}" alt="photo"></div>{% endfor %}</div>
+    </div>
+    {% endif %}
+
+    {% if profile.prompt_answers.all %}
+    <div class="card">
+      <h3 style="margin:0 0 .7rem">Prompts</h3>
+      <div class="stack" style="gap:.6rem">
+      {% for a in profile.prompt_answers.all %}
+        <div class="card tight" style="background:var(--surface-2)"><div class="muted" style="font-size:.78rem;margin-bottom:.2rem">{{ a.prompt.text }}</div><div class="text-2">{{ a.answer }}</div></div>
+      {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

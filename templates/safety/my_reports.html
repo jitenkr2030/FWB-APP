@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My reports{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>My reports</h1>
+    {% if reports %}
+    <div class="table-wrap"><table class="data"><tr><th>Reason</th><th>Risk</th><th>Status</th><th>Filed</th><th></th></tr>
+      {% for r in reports %}<tr>
+        <td>{{ r.get_reason_display }}</td><td><span class="tag">{{ r.risk_level }}</span></td>
+        <td><span class="tag {% if r.status == 'resolved' %}green{% endif %}">{{ r.get_status_display }}</span></td>
+        <td>{{ r.created_at|date:"Y-m-d" }}</td>
+        <td>{% if r.case and r.case.resolved_at and r.case.action != 'none' %}<a class="btn sm" href="{% url 'safety:appeal' r.case.pk %}">Appeal</a>{% endif %}</td>
+      </tr>{% endfor %}
+    </table></div>
+    {% else %}<p class="muted">No reports filed.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

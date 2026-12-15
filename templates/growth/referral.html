@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Referral & growth{% endblock %}
+{% block content %}
+<div style="max-width:760px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Invite adults to INTIMLY</h1>
+    <p class="muted">Module 16 — rewards never depend on recruiting people into intimate activity or pressuring others to join.</p>
+    <div class="stat-grid" style="margin-bottom:1.25rem">
+      <div class="stat"><div class="num">{{ code }}</div><div class="lbl">Your referral code</div></div>
+      <div class="stat"><div class="num">{{ referrals.count }}</div><div class="lbl">Successful referrals</div></div>
+    </div>
+    <h3>Active campaigns</h3>
+    {% for c in campaigns %}
+      <div class="card tight" style="margin-bottom:.4rem"><strong>{{ c.name }}</strong> · {{ c.reward_credits }} credits · {{ c.starts_at }} → {{ c.ends_at }}</div>
+    {% empty %}<p class="muted">No active campaigns.</p>{% endfor %}
+    <h3 style="margin-top:1rem">Your referrals</h3>
+    {% for r in referrals %}<div class="card tight" style="margin-bottom:.4rem">Referred User#{{ r.referred.pk }} · {{ r.reward_credits }} credits · {{ r.created_at|date:"Y-m-d" }}</div>{% empty %}<p class="muted">No referrals yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

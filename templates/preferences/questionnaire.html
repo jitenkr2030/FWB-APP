@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}FWB expectations questionnaire{% endblock %}
+{% block content %}
+<div style="max-width:720px;margin:1.5rem auto">
+  <div class="card">
+    <h1>FWB expectations questionnaire</h1>
+    <p class="muted">Module 05 — voluntarily communicate your expectations so two adults can align <em>before</em> matching. These are editable compatibility preferences, not relationship categories. <strong>Consent is always freely given, specific and ongoing.</strong></p>
+    <form method="post">{% csrf_token %}
+      {% for q, answer in pairs %}
+      <div class="field">
+        <label>{{ q }}</label>
+        <input name="q_{{ q }}" value="{{ answer }}" placeholder="Your expectation…">
+      </div>
+      {% endfor %}
+      <button class="btn primary" type="submit">Save expectations</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

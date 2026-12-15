@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Safety resources{% endblock %}
+{% block content %}
+<div style="max-width:820px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Safety resources & legal</h1>
+    <p class="muted">Module 14 — emergency resources, consent & safety education, terms, privacy policy, community standards.</p>
+    <h3>Emergency & support resources</h3>
+    {% for r in resources %}<div class="card tight" style="margin-bottom:.4rem">{% if r.is_emergency %}<span class="tag danger">Emergency</span>{% endif %} <strong>{{ r.title }}</strong><p style="margin:.3rem 0">{{ r.body }}</p>{% if r.contact %}<div class="muted">Contact: {{ r.contact }}</div>{% endif %}</div>{% empty %}<p class="muted">No resources configured.</p>{% endfor %}
+
+    <h3 style="margin-top:1.5rem">Legal documents</h3>
+    <div class="table-wrap"><table class="data"><tr><th>Document</th><th>Version</th><th>Effective</th><th>Country</th></tr>
+      {% for d in docs %}<tr><td>{{ d.get_kind_display }}</td><td>{{ d.version }}</td><td>{{ d.effective_from }}</td><td>{{ d.country }}</td></tr>{% empty %}<tr><td colspan="4" class="muted">No documents yet.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

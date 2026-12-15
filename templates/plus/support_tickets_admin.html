@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Support tickets — admin{% endblock %}
+{% block content %}
+<div style="max-width:900px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Support management</h1>
+    <p class="muted">Module 15 — admin ticket queue.</p>
+    <div class="table-wrap"><table class="data"><tr><th>Subject</th><th>User</th><th>Topic</th><th>Status</th><th></th></tr>
+      {% for t in tickets %}<tr>
+        <td>{{ t.subject }}</td><td>{{ t.user.email|default:t.user.phone }}</td><td>{{ t.get_topic_display }}</td>
+        <td><span class="tag">{{ t.status }}</span></td>
+        <td><form method="post">{% csrf_token %}<input type="hidden" name="ticket_id" value="{{ t.pk }}">
+          <select name="status"><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select>
+          <button class="btn sm" type="submit">Update</button></form></td>
+      </tr>{% empty %}<tr><td colspan="5" class="muted">No open tickets.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+</div>
+{% endblock %}

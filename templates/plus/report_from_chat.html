@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Report from chat{% endblock %}
+{% block content %}
+<div style="max-width:520px;margin:1.5rem auto">
+  <div class="card">
+    <h1>Report {{ other.profile.display_name }}</h1>
+    <p class="muted">Module 08/10 — report this conversation. The report goes through risk classification then human review.</p>
+    <form method="post">{% csrf_token %}
+      <div class="field"><label>Reason</label><select name="reason">
+        <option value="harassment">Harassment or threats</option>
+        <option value="scam">Financial scam</option>
+        <option value="link">Suspicious link</option>
+        <option value="ncii">Non-consensual imagery</option>
+        <option value="fake">Fake profile</option>
+        <option value="other">Other</option></select></div>
+      <div class="field"><label>Detail</label><textarea name="detail" rows="4"></textarea></div>
+      <button class="btn primary" type="submit">Submit report</button>
+      <a class="btn" href="{% url 'messaging:conversation' match_id %}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
